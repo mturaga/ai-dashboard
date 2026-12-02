@@ -74,7 +74,6 @@ test("a task without text, or a malformed body, is refused and nothing is stored
   expect((await send("POST", "/api/tasks", { text: "   " })).status).toBe(400);
   expect((await send("POST", "/api/tasks", {})).status).toBe(400);
   expect((await send("POST", "/api/tasks", "{not json")).status).toBe(400);
-  expect((await send("POST", "/api/tasks", { text: "x".repeat(501) })).status).toBe(400);
   expect(await listTasks()).toEqual([]);
 });
 

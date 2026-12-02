@@ -2,8 +2,6 @@ import { Hono } from "hono";
 import type { Database } from "bun:sqlite";
 import { addTask, countEvents, listTasks, setTaskDone } from "./db";
 
-const MAX_TASK_LENGTH = 500;
-
 // The API. Every route the UI calls lives under /api. /health answers once the app can serve.
 export function createApp(db: Database): Hono {
   const app = new Hono();
@@ -16,7 +14,6 @@ export function createApp(db: Database): Hono {
     const body = await readJson(c.req.raw);
     const text = typeof body?.text === "string" ? body.text.trim() : "";
     if (!text) return c.json({ error: "Task text is required" }, 400);
-    if (text.length > MAX_TASK_LENGTH) return c.json({ error: `Task text is limited to ${MAX_TASK_LENGTH} characters` }, 400);
     return c.json(addTask(db, text), 201);
   });
   app.patch("/api/tasks/:id", async (c) => {
