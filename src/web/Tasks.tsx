@@ -1,5 +1,6 @@
 import { useEffect, useState, type FormEvent } from "react";
 import type { Task } from "../server/db";
+import { Widget, WidgetState } from "./Widget";
 
 /** Sends a request and returns the JSON body, or throws with the server's error message. */
 async function request<T>(url: string, init?: RequestInit): Promise<T> {
@@ -48,42 +49,39 @@ export function Tasks() {
   }
 
   return (
-    <section aria-labelledby="tasks-heading">
-      <h2 id="tasks-heading">Tasks</h2>
-      <form onSubmit={add} style={{ display: "flex", gap: "0.5rem" }}>
-        <label htmlFor="new-task" style={{ position: "absolute", left: -10000 }}>
+    <Widget title="Tasks">
+      <form onSubmit={add} className="task-form">
+        <label htmlFor="new-task" className="visually-hidden">
           New task
         </label>
         <input
           id="new-task"
+          className="input"
           value={text}
           onChange={(e) => setText(e.target.value)}
           placeholder="Add a task"
-          style={{ flex: 1, minWidth: 0, padding: "0.4rem" }}
         />
-        <button type="submit">Add</button>
+        <button type="submit" className="button">
+          Add
+        </button>
       </form>
-      {error && (
-        <p role="alert" style={{ color: "#b00020" }}>
-          {error}
-        </p>
-      )}
+      {error && <WidgetState kind="error">{error}</WidgetState>}
       {tasks === null ? (
-        !error && <p>Loading…</p>
+        !error && <WidgetState kind="loading" />
       ) : tasks.length === 0 ? (
-        <p>No tasks yet</p>
+        <WidgetState kind="empty">No tasks yet. Add your first one above.</WidgetState>
       ) : (
-        <ul style={{ listStyle: "none", padding: 0 }}>
+        <ul className="task-list">
           {tasks.map((task) => (
-            <li key={task.id} style={{ padding: "0.25rem 0" }}>
-              <label style={{ display: "flex", gap: "0.5rem", alignItems: "baseline", overflowWrap: "anywhere" }}>
+            <li key={task.id} className={task.done ? "task task--done" : "task"}>
+              <label className="task-label">
                 <input type="checkbox" checked={task.done} onChange={() => toggle(task)} />
-                <span style={{ textDecoration: task.done ? "line-through" : undefined }}>{task.text}</span>
+                <span className="task-text">{task.text}</span>
               </label>
             </li>
           ))}
         </ul>
       )}
-    </section>
+    </Widget>
   );
 }
