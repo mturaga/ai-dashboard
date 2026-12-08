@@ -9,5 +9,6 @@ A local, single-user browser dashboard that shows today's calendar, tasks, pendi
 
 Quick commands:
 - `bun install` then `bun run dev`
+- `bun run start` builds the UI and serves the app (production mode).
 - `bun run check` must pass before any pull request.
 - `bun run stats` prints the bet's numbers.
