@@ -18,7 +18,7 @@
 - `src/server/db.ts`: the SQLite file and its tables (schema changes are additive), and `EVENT_TYPES`, the one list of event names the server writes and `bun run stats` reads.
 - `src/server/main.ts`: production entry; `PORT`, `DATA_DIR` (default `data/`).
 - `src/server/` also holds one module per outside source (calendar, GitHub, brief), each returning either data or a "not configured" / "failed" result, never throwing into the route.
-- `src/web/`: the React UI. `App.tsx` lays out the page; each widget is its own component that loads its own data, so one slow or failing widget doesn't hold the others. Every widget renders through `Widget.tsx` (the card, plus `WidgetState` for loading, empty, error and not-configured), and every look lives in `styles.css`, the one stylesheet, as CSS custom properties that follow the system light/dark setting.
+- `src/web/`: the React UI. `App.tsx` lays out the page; each widget is its own component that loads its own data, so one slow or failing widget doesn't hold the others. Every widget renders through `Widget.tsx` (the card, plus `WidgetState` for loading, empty, error and not-configured), and every look lives in `styles.css`, the one stylesheet, as CSS custom properties. The tokens follow the theme picked in the header (Default follows the system light/dark setting); the theme list and its `localStorage` key live in `src/web/theme.ts`, and `index.html` applies the saved theme before first paint.
 - `scripts/stats.ts`: the bet's command. Prints the same two-line format with an empty database.
 - `scripts/dev.ts`: the dev servers.
 - Tests are `*.test.ts` beside the code, run by `bun test`.
